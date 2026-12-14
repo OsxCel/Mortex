@@ -426,12 +426,7 @@ class MainActivity : FlutterActivity() {
                lower.contains("moretex") ||
                lower.contains("morteks") ||
                lower.contains("mortecks") ||
-               lower.contains("travis") ||
-               lower.contains("service") ||
-               lower.contains("davis") ||
-               lower.contains("davies") ||
-               lower.contains("harvest") ||
-               lower.contains("jarvi") ||
+               lower.contains("more text") ||
                lower.contains("google") ||
                lower.contains("m.o.r.t.e.x")
     }

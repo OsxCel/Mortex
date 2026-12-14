@@ -325,7 +325,7 @@ class MortexService extends ChangeNotifier {
     // 1. Normalize acronyms, punctuation, and multiple spaces
     var normalized = raw
         .replaceAll(
-          RegExp(r'j\s*\.?\s*a\s*\.?\s*r\s*\.?\s*v\s*\.?\s*i\s*\.?\s*s\.?', caseSensitive: false),
+          RegExp(r'm\s*\.?\s*o\s*\.?\s*r\s*\.?\s*t\s*\.?\s*e\s*\.?\s*x\.?', caseSensitive: false),
           'mortex',
         )
         .replaceAll(RegExp(r'[,;:!?]+'), ' ')
@@ -336,11 +336,11 @@ class MortexService extends ChangeNotifier {
 
     // 2. Comprehensive Wake Phrase Pattern
     // Matches:
-    // - (hey | hello | hi | ok | okay | yo | listen | wake up | dear) + [optional space] + (mortex | javis | jervis | jarves | jarvice | travis | service | davis | davies | harvest | jarvi | google)
-    // - standalone (mortex | javis | jervis | jarves | jarvice | charvis | garvis | jarvi)
+    // - (hey | hello | hi | ok | okay | yo | listen | wake up | dear) + (Mortex or a phonetic variant)
+    // - standalone Mortex or a phonetic variant
     // - (wake up mortex | mortex wake up | mortex please)
     final wakePattern = RegExp(
-      r'\b(?:(?:hey|hello|hi|okay|ok|yo|listen|wake\s+up|dear)\s+(?:mortex|javis|jervis|jarves|jarvice|charvis|garvis|gervis|travis|service|davis|davies|harvest|jarvi|google)|(?:mortex|javis|jervis|jarves|jarvice|charvis|garvis|jarvi)\s+(?:wake\s+up|please|online)|(?:mortex|javis|jervis|jarves|jarvice|charvis|garvis|jarvi)|(?:hey|okay|ok|hello|hi)\s+google)\b',
+      r'\b(?:(?:hey|hello|hi|okay|ok|yo|listen|wake\s+up|dear)\s+(?:mortex|moretex|morteks|mortecks|more\s+text|google)|(?:mortex|moretex|morteks|mortecks|more\s+text)\s+(?:wake\s+up|please|online)|(?:mortex|moretex|morteks|mortecks|more\s+text)|(?:hey|okay|ok|hello|hi)\s+google)\b',
       caseSensitive: false,
     );
 

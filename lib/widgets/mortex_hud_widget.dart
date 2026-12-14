@@ -14,14 +14,14 @@ import 'brain_dump_dialog.dart';
 /// Next-Generation Stark Industries MORTEX 3D Hologram Consciousness Core.
 ///
 /// Features:
-/// - Movie-accurate floating 3D spherical AI consciousness matrix from Iron Man / Avengers (jarvi.jpg).
+/// - Floating 3D spherical AI consciousness matrix inspired by cinematic holograms.
 /// - Zero floor pedestal / zero bottom light: floats freely in zero-gravity space.
 /// - Pure OLED Obsidian Black void backdrop with subtle celestial quantum field.
 /// - Mid-Screen Tap-to-Talk activation with tactile haptic and holographic sonic ripple feedback.
 /// - Zero on-screen chat message clutter or bottom mic docks — pure cinematic holographic entity.
 /// - Dynamic real-time color shifting:
 ///   * LISTENING / IDLE: Electric Arc-Reactor Cyan (0xFF00E5FF).
-///   * SPEAKING: Radiant Stark Amber / Solar Gold (0xFFFFB300) directly matching jarvi.jpg.
+///   * SPEAKING: Radiant amber / solar gold (0xFFFFB300) matching the Mortex core artwork.
 ///   * COMPUTING / THINKING: High-Energy Quantum Fusion Violet-Gold (0xFFBA68C8).
 /// - Ultra-cool, interesting 3D live animation:
 ///   * Multi-axis gyroscopic 3D rotation with precession & perspective depth.
@@ -733,7 +733,7 @@ class _MortexHudWidgetState extends State<MortexHudWidget>
     );
   }
 
-  /// Builds the 3D sentient spherical consciousness hologram from jarvi.jpg with
+  /// Builds the 3D sentient spherical consciousness hologram with
   /// multi-axis rotation, 360-degree radial audio visualizer, dynamic color morphing (Cyan vs Gold),
   /// and zero floor base/light beam for pure levitating zero-gravity visuals.
   Widget _buildLivingSphereStage({
@@ -866,7 +866,7 @@ class _MortexHudWidgetState extends State<MortexHudWidget>
                           fit: BoxFit.contain,
                         ),
                       ),
-                      // Gold Layer (Active when Speaking, directly matching jarvi.jpg)
+                      // Gold Layer (Active when Speaking, matching the Mortex core artwork)
                       Opacity(
                         opacity: goldFactor.clamp(0.0, 1.0),
                         child: Image.asset(

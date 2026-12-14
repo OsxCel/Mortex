@@ -390,13 +390,11 @@ void main() {
       expect(MortexService.extractWakeCommand('Hello, Mortex!'), '');
       expect(MortexService.extractWakeCommand('Ok Mortex'), '');
       expect(MortexService.extractWakeCommand('Hi Mortex'), '');
-      expect(MortexService.extractWakeCommand('Hey Javis'), '');
+      expect(MortexService.extractWakeCommand('Hey Morteks'), '');
       expect(MortexService.extractWakeCommand('Wake up Mortex'), '');
       expect(MortexService.extractWakeCommand('Mortex wake up'), '');
-      expect(MortexService.extractWakeCommand('Hey service'), '');
-      expect(MortexService.extractWakeCommand('Hey Travis'), '');
-      expect(MortexService.extractWakeCommand('Hey Davis'), '');
-      expect(MortexService.extractWakeCommand('Hey Davies'), '');
+      expect(MortexService.extractWakeCommand('Hey Moretex'), '');
+      expect(MortexService.extractWakeCommand('Hey more text'), '');
     });
   });
 
