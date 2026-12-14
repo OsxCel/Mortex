@@ -6,7 +6,7 @@ import 'package:private_agent/app.dart';
 import 'package:private_agent/models/skill.dart';
 import 'package:private_agent/models/task_step.dart';
 import 'package:private_agent/screens/settings/settings_screen.dart';
-import 'package:private_agent/services/jarvis_tools_service.dart';
+import 'package:private_agent/services/mortex_tools_service.dart';
 import 'package:private_agent/services/settings_service.dart';
 import 'package:private_agent/services/voice_service.dart';
 import 'package:private_agent/services/workflow_service.dart';
@@ -91,8 +91,8 @@ void main() {
       await settings.setAppMode(AppMode.chat);
       expect(settings.appMode, AppMode.chat);
 
-      await settings.setAppMode(AppMode.jarvis);
-      expect(settings.appMode, AppMode.jarvis);
+      await settings.setAppMode(AppMode.mortex);
+      expect(settings.appMode, AppMode.mortex);
 
       await settings.setAppMode(AppMode.agent);
       expect(settings.appMode, AppMode.agent);
@@ -111,10 +111,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await SettingsService.instance.init();
 
-    await tester.pumpWidget(const PrivateAgentApp());
+    await tester.pumpWidget(const MortexApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Meet J.A.R.V.I.S.'), findsOneWidget);
+    expect(find.text('Meet MORTEX'), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
   });
 
@@ -155,13 +155,13 @@ void main() {
     expect(settings.model, 'qwen2.5:7b');
   });
 
-  group('JARVIS & Hermes Workflow tests', () {
+  group('MORTEX & Hermes Workflow tests', () {
     test('WorkflowService matches study, sleep, and cinema protocols', () async {
       SharedPreferences.setMockInitialValues({});
       final workflows = WorkflowService.instance;
       await workflows.init();
 
-      final studyMatch = workflows.findMatch('Jarvis I have to study for exams');
+      final studyMatch = workflows.findMatch('Mortex I have to study for exams');
       expect(studyMatch, isNotNull);
       expect(studyMatch!.id, 'study');
       expect(studyMatch.brightness, 0.45);
@@ -178,41 +178,41 @@ void main() {
       expect(cinemaMatch.volume, 0.70);
     });
 
-    test('SettingsService persists JARVIS configuration', () async {
+    test('SettingsService persists MORTEX configuration', () async {
       SharedPreferences.setMockInitialValues({});
       final settings = SettingsService.instance;
       await settings.init();
 
-      expect(settings.jarvisAlwaysOn, isTrue);
-      expect(settings.jarvisVoice, 'paul');
-      expect(settings.jarvisNeuralVoice, 'en-GB-RyanNeural');
+      expect(settings.mortexAlwaysOn, isTrue);
+      expect(settings.mortexVoice, 'paul');
+      expect(settings.mortexNeuralVoice, 'en-GB-RyanNeural');
       expect(settings.useNeuralVoice, isTrue);
-      expect(settings.jarvisWorkflowsEnabled, isTrue);
+      expect(settings.mortexWorkflowsEnabled, isTrue);
 
-      await settings.setJarvisAlwaysOn(false);
-      await settings.setJarvisVoice('friday');
-      await settings.setJarvisNeuralVoice('en-US-GuyNeural');
+      await settings.setMortexAlwaysOn(false);
+      await settings.setMortexVoice('friday');
+      await settings.setMortexNeuralVoice('en-US-GuyNeural');
       await settings.setUseNeuralVoice(false);
-      await settings.setJarvisWorkflowsEnabled(false);
+      await settings.setMortexWorkflowsEnabled(false);
 
-      expect(settings.jarvisAlwaysOn, isFalse);
-      expect(settings.jarvisVoice, 'friday');
-      expect(settings.jarvisNeuralVoice, 'en-US-GuyNeural');
+      expect(settings.mortexAlwaysOn, isFalse);
+      expect(settings.mortexVoice, 'friday');
+      expect(settings.mortexNeuralVoice, 'en-US-GuyNeural');
       expect(settings.useNeuralVoice, isFalse);
-      expect(settings.jarvisWorkflowsEnabled, isFalse);
+      expect(settings.mortexWorkflowsEnabled, isFalse);
     });
 
-    test('JarvisToolsService formats temporal diagnostics', () {
-      final dt = JarvisToolsService.instance.getCurrentDateTime();
+    test('MortexToolsService formats temporal diagnostics', () {
+      final dt = MortexToolsService.instance.getCurrentDateTime();
       expect(dt, isNotEmpty);
       expect(dt.contains(DateTime.now().year.toString()), isTrue);
     });
 
-    test('VoiceService sanitizes J.A.R.V.I.S. into natural spoken Jarvis', () {
+    test('VoiceService sanitizes MORTEX into natural spoken Mortex', () {
       final voice = VoiceService.instance;
-      expect(voice.sanitizeForSpeech('I am J.A.R.V.I.S., sir.'), 'I am Jarvis, sir.');
-      expect(voice.sanitizeForSpeech('Hello J.A.R.V.I.S'), 'Hello Jarvis');
-      expect(voice.sanitizeForSpeech('Welcome to JARVIS mode'), 'Welcome to Jarvis mode');
+      expect(voice.sanitizeForSpeech('I am MORTEX, sir.'), 'I am Mortex, sir.');
+      expect(voice.sanitizeForSpeech('Hello M.O.R.T.E.X'), 'Hello Mortex');
+      expect(voice.sanitizeForSpeech('Welcome to MORTEX mode'), 'Welcome to Mortex mode');
     });
   });
 }

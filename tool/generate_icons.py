@@ -1,4 +1,4 @@
-"""Generate PrivateAgent 'Genie' launcher icons + in-app logo asset.
+"""Generate Mortex 'Genie' launcher icons + in-app logo asset.
 
 Design: golden magic lamp with a white sparkle wisp on an indigo gradient
 (brand colors from AppTheme: indigo #6366F1, amber #F59E0B).
@@ -6,10 +6,11 @@ All artwork is drawn at 4x supersampling and downscaled with LANCZOS.
 """
 import math
 import os
+from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-BASE = '/Users/orailnoor/Downloads/cline private agent'
+BASE = str(Path(__file__).resolve().parent.parent)
 RES = f'{BASE}/android/app/src/main/res'
 ASSETS = f'{BASE}/assets/icon'
 
@@ -135,6 +136,6 @@ for den, px in DENSITIES_LEGACY.items():
     save_scaled(legacy, f'{RES}/mipmap-{den}/ic_launcher.png', px)
 
 print('in-app logo asset:')
-save_scaled(draw_artwork(), f'{ASSETS}/genie_logo.png', 512)
+save_scaled(draw_artwork(), f'{ASSETS}/mortex_logo.png', 512)
 
 print('DONE')

@@ -12,7 +12,7 @@ import 'settings_service.dart';
 
 /// Ultra-realistic Neural Text-To-Speech powered by Microsoft Studio Neural voices.
 ///
-/// Produces broadcast-grade natural British human speech (Paul Bettany / JARVIS style)
+/// Produces broadcast-grade natural British human speech (Paul Bettany / MORTEX style)
 /// with authentic breathing, cadence, and intonation.
 class EdgeTtsService {
   EdgeTtsService._();
@@ -505,17 +505,17 @@ class EdgeTtsService {
   /// Synthesizes [text] using Edge Neural TTS and writes the resulting MP3
   /// into the device cache directory. Returns the local [File].
   Future<File?> synthesize(String text, {String? voice}) async {
-    final selectedVoice = voice ?? SettingsService.instance.jarvisNeuralVoice;
+    final selectedVoice = voice ?? SettingsService.instance.mortexNeuralVoice;
 
     // Fast-path: Check disk cache
     final cacheDir = await getTemporaryDirectory();
-    final jarvisDir = Directory('${cacheDir.path}/jarvis_audio');
-    if (!jarvisDir.existsSync()) {
-      jarvisDir.createSync(recursive: true);
+    final mortexDir = Directory('${cacheDir.path}/mortex_audio');
+    if (!mortexDir.existsSync()) {
+      mortexDir.createSync(recursive: true);
     }
 
     final key = md5.convert(utf8.encode('$selectedVoice:$text')).toString();
-    final cachedFile = File('${jarvisDir.path}/$key.mp3');
+    final cachedFile = File('${mortexDir.path}/$key.mp3');
     if (cachedFile.existsSync() && cachedFile.lengthSync() > 1024) {
       return cachedFile;
     }

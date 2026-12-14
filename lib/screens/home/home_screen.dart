@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../models/task_history_entry.dart';
 import '../../services/calendar_reminder_service.dart';
-import '../../services/jarvis_service.dart';
+import '../../services/mortex_service.dart';
 import '../../services/notes_knowledge_service.dart';
 import '../../services/proactive_agent_service.dart';
 import '../../services/screen_automation_service.dart' hide Size;
@@ -17,7 +17,7 @@ import '../../theme/app_theme.dart';
 import '../../widgets/brain_dump_dialog.dart';
 import '../../widgets/chat_bubble.dart';
 import '../../widgets/glass_widgets.dart';
-import '../../widgets/jarvis_hud_widget.dart';
+import '../../widgets/mortex_hud_widget.dart';
 import '../../widgets/liquid_glass_mode_switcher.dart';
 import '../../widgets/status_chip.dart';
 import '../sessions/session_detail_screen.dart';
@@ -53,23 +53,23 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     _executor.addListener(_onExecutorUpdate);
     _mode = SettingsService.instance.appMode;
 
-    // Connect Google Assistant style wake-word trigger to auto-switch into JARVIS HUD
-    JarvisService.instance.onWakeWordTriggered = () {
-      if (mounted && _mode != AppMode.jarvis) {
-        setState(() => _mode = AppMode.jarvis);
-        SettingsService.instance.setAppMode(AppMode.jarvis);
-        JarvisService.instance.speakGreeting(force: true);
+    // Connect Google Assistant style wake-word trigger to auto-switch into MORTEX HUD
+    MortexService.instance.onWakeWordTriggered = () {
+      if (mounted && _mode != AppMode.mortex) {
+        setState(() => _mode = AppMode.mortex);
+        SettingsService.instance.setAppMode(AppMode.mortex);
+        MortexService.instance.speakGreeting(force: true);
       }
     };
 
-    if (_mode == AppMode.jarvis) {
-      JarvisService.instance.onEnterJarvisMode();
+    if (_mode == AppMode.mortex) {
+      MortexService.instance.onEnterMortexMode();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        JarvisService.instance.speakGreeting();
+        MortexService.instance.speakGreeting();
       });
     }
-    if (SettingsService.instance.jarvisAlwaysOn) {
-      JarvisService.instance.ensureAlwaysOnRunning();
+    if (SettingsService.instance.mortexAlwaysOn) {
+      MortexService.instance.ensureAlwaysOnRunning();
     }
     _voice.listeningNotifier.addListener(_onVoiceListeningChanged);
     ProactiveAgentService.instance.addListener(_onProactiveUpdate);
@@ -87,9 +87,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void dispose() {
     _voice.listeningNotifier.removeListener(_onVoiceListeningChanged);
     ProactiveAgentService.instance.removeListener(_onProactiveUpdate);
-    JarvisService.instance.onWakeWordTriggered = null;
-    if (!SettingsService.instance.jarvisAlwaysOn) {
-      JarvisService.instance.onExitJarvisMode();
+    MortexService.instance.onWakeWordTriggered = null;
+    if (!SettingsService.instance.mortexAlwaysOn) {
+      MortexService.instance.onExitMortexMode();
     }
     WidgetsBinding.instance.removeObserver(this);
     _executor.removeListener(_onExecutorUpdate);
@@ -144,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     } else if (_mode == AppMode.chat) {
       _executor.sendChatMessage(goal);
     } else {
-      JarvisService.instance.processCommand(goal);
+      MortexService.instance.processCommand(goal);
     }
   }
 
@@ -191,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           width: 120,
           alignment: OverlayAlignment.centerRight,
           flag: OverlayFlag.defaultFlag,
-          overlayTitle: 'PrivateAgent',
+          overlayTitle: 'Mortex',
           overlayContent: 'Agent bubble active',
           enableDrag: true,
           positionGravity: PositionGravity.auto,
@@ -210,22 +210,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isJarvis = _mode == AppMode.jarvis;
+    final isMortex = _mode == AppMode.mortex;
 
     return LiquidGlassScaffold(
-      isJarvis: isJarvis,
+      isMortex: isMortex,
       drawer: _sessionsDrawer(theme),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         iconTheme:
-            isJarvis ? const IconThemeData(color: Color(0xFF00E5FF)) : null,
+            isMortex ? const IconThemeData(color: Color(0xFF00E5FF)) : null,
         title: Row(
           children: [
             Text(
-              isJarvis ? 'JARVIS' : 'PrivateAgent',
-              style: isJarvis
+              isMortex ? 'MORTEX' : 'Mortex',
+              style: isMortex
                   ? const TextStyle(
                       color: Color(0xFF00E5FF),
                       fontWeight: FontWeight.w900,
@@ -249,13 +249,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             onPressed: _toggleOverlay,
             icon: Icon(
               _overlayActive ? Icons.bubble_chart : Icons.bubble_chart_outlined,
-              color: isJarvis ? const Color(0xFF00E5FF) : null,
+              color: isMortex ? const Color(0xFF00E5FF) : null,
             ),
           ),
           IconButton(
             tooltip: 'Settings',
             icon: Icon(Icons.settings_outlined,
-                color: isJarvis ? const Color(0xFF00E5FF) : null),
+                color: isMortex ? const Color(0xFF00E5FF) : null),
             onPressed: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
@@ -266,14 +266,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         children: [
           _modeSwitcher(theme),
           if (!_serviceEnabled &&
-              (_mode == AppMode.agent || _mode == AppMode.jarvis))
+              (_mode == AppMode.agent || _mode == AppMode.mortex))
             _serviceWarning(theme),
-          if (_mode != AppMode.jarvis &&
+          if (_mode != AppMode.mortex &&
               ProactiveAgentService.instance.currentSuggestion != null)
             _agentProactiveBanner(theme),
           Expanded(
-            child: _mode == AppMode.jarvis
-                ? const JarvisHudWidget()
+            child: _mode == AppMode.mortex
+                ? const MortexHudWidget()
                 : Column(
                     children: [
                       if (_executor.isBusy) _activeTaskBar(theme),
@@ -308,7 +308,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'PrivateAgent',
+                    'Mortex',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.5,
@@ -673,7 +673,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             '“Play Closer on YouTube”\n'
                             '“Open Settings and show storage info”'
                       : 'Ask anything — questions, ideas, coding, or writing.\n'
-                            'Switch to Agent or JARVIS mode for autonomous device control.',
+                            'Switch to Agent or MORTEX mode for autonomous device control.',
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
@@ -842,7 +842,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  /// Agent / Chat / JARVIS mode switcher with Liquid Glass UI.
+  /// Agent / Chat / MORTEX mode switcher with Liquid Glass UI.
   Widget _modeSwitcher(ThemeData theme) {
     return LiquidGlassModeSwitcher(
       selectedMode: _mode,
@@ -851,10 +851,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         final previousMode = _mode;
         setState(() => _mode = mode);
         SettingsService.instance.setAppMode(mode);
-        if (mode == AppMode.jarvis) {
-          JarvisService.instance.speakGreeting(force: true);
-        } else if (previousMode == AppMode.jarvis) {
-          JarvisService.instance.onExitJarvisMode();
+        if (mode == AppMode.mortex) {
+          MortexService.instance.speakGreeting(force: true);
+        } else if (previousMode == AppMode.mortex) {
+          MortexService.instance.onExitMortexMode();
         }
       },
     );

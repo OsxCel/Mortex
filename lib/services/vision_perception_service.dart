@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'ai_service.dart';
 
-/// Structured inspection result from Jarvis Eye optical perception.
+/// Structured inspection result from Mortex Eye optical perception.
 class VisionAnalysisResult {
   final String description;
   final String spokenSummary;
@@ -31,7 +31,7 @@ class VisionAnalysisResult {
       );
 }
 
-/// 👁️ "Jarvis Eye" — Multimodal Camera & Optical Perception
+/// 👁️ "Mortex Eye" — Multimodal Camera & Optical Perception
 ///
 /// Captures high-resolution optical snapshots via native camera or intent,
 /// synthesizes visual telemetry through multimodal LLM inference, and

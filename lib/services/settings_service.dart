@@ -7,16 +7,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 ///   observe → think → act loop (accessibility service required).
 /// - [chat]: plain chatbot mode — messages get a conversational LLM reply,
 ///   no screen reading and no device actions.
-/// - [jarvis]: JARVIS mode — hands-free voice-first autonomous agent & assistant
+/// - [mortex]: MORTEX mode — hands-free voice-first autonomous agent & assistant
 ///   with live holographic Iron Man HUD animation, intelligent action/chat routing,
 ///   and full device control.
-enum AppMode { agent, chat, jarvis }
+enum AppMode { agent, chat, mortex }
 
-/// Visual HUD display style for JARVIS mode.
+/// Visual HUD display style for MORTEX mode.
 ///
 /// - [arcReactor]: Arc Reactor (3D spherical consciousness core with gyroscopic armillary rings).
-/// - [jarvis]: Jarvis (3D Iron Man hologram suit avatar with reactive telemetry).
-enum JarvisScreenStyle { arcReactor, jarvis }
+/// - [mortex]: Mortex (3D Iron Man hologram suit avatar with reactive telemetry).
+enum MortexScreenStyle { arcReactor, mortex }
 
 /// Central, observable store for all user-configurable settings.
 ///
@@ -200,7 +200,7 @@ class SettingsService extends ChangeNotifier {
 
   /// Whether the home screen sends messages to the agent loop
   /// ([AppMode.agent]), treats them as plain conversation
-  /// ([AppMode.chat]), or enters voice-first hands-free ([AppMode.jarvis]).
+  /// ([AppMode.chat]), or enters voice-first hands-free ([AppMode.mortex]).
   AppMode get appMode {
     final raw = _prefs?.getString('ui_app_mode') ?? 'agent';
     if (raw == 'genie') return AppMode.agent;
@@ -218,57 +218,57 @@ class SettingsService extends ChangeNotifier {
   // Appearance, voice & onboarding
   // ------------------------------------------------------------------
 
-  /// Visual HUD display style for JARVIS mode.
-  /// Options: [JarvisScreenStyle.arcReactor] ("Arc Reactor"), [JarvisScreenStyle.jarvis] ("Jarvis").
-  JarvisScreenStyle get jarvisScreenStyle {
-    final raw = _prefs?.getString('jarvis_screen_style') ?? 'arcReactor';
-    return JarvisScreenStyle.values.firstWhere(
+  /// Visual HUD display style for MORTEX mode.
+  /// Options: [MortexScreenStyle.arcReactor] ("Arc Reactor"), [MortexScreenStyle.mortex] ("Mortex").
+  MortexScreenStyle get mortexScreenStyle {
+    final raw = _prefs?.getString('mortex_screen_style') ?? 'arcReactor';
+    return MortexScreenStyle.values.firstWhere(
       (s) => s.name == raw,
-      orElse: () => JarvisScreenStyle.arcReactor,
+      orElse: () => MortexScreenStyle.arcReactor,
     );
   }
 
-  Future<void> setJarvisScreenStyle(JarvisScreenStyle value) async {
-    await _prefs?.setString('jarvis_screen_style', value.name);
+  Future<void> setMortexScreenStyle(MortexScreenStyle value) async {
+    await _prefs?.setString('mortex_screen_style', value.name);
     notifyListeners();
   }
 
-  /// Whether JARVIS listens continuously like Google Home without tapping.
-  bool get jarvisAlwaysOn => _prefs?.getBool('jarvis_always_on') ?? true;
-  Future<void> setJarvisAlwaysOn(bool value) async {
-    await _prefs?.setBool('jarvis_always_on', value);
+  /// Whether MORTEX listens continuously like Google Home without tapping.
+  bool get mortexAlwaysOn => _prefs?.getBool('mortex_always_on') ?? true;
+  Future<void> setMortexAlwaysOn(bool value) async {
+    await _prefs?.setBool('mortex_always_on', value);
     notifyListeners();
   }
 
-  /// Voice profile: 'paul' (British Jarvis), 'friday' (Irish), 'stark' (US), 'kip' (Deep), 'cortana' (Smooth).
-  String get jarvisVoice => _prefs?.getString('jarvis_voice') ?? 'paul';
-  Future<void> setJarvisVoice(String value) async {
-    await _prefs?.setString('jarvis_voice', value);
+  /// Voice profile: 'paul' (British Mortex), 'friday' (Irish), 'stark' (US), 'kip' (Deep), 'cortana' (Smooth).
+  String get mortexVoice => _prefs?.getString('mortex_voice') ?? 'paul';
+  Future<void> setMortexVoice(String value) async {
+    await _prefs?.setString('mortex_voice', value);
     notifyListeners();
   }
 
   /// Studio Neural Voice (Edge-TTS) for ultra-realistic human speech.
-  /// Defaults to en-GB-RyanNeural (Paul Bettany British JARVIS style).
-  String get jarvisNeuralVoice =>
-      _prefs?.getString('jarvis_neural_voice') ?? 'en-GB-RyanNeural';
-  Future<void> setJarvisNeuralVoice(String value) async {
-    await _prefs?.setString('jarvis_neural_voice', value);
+  /// Defaults to en-GB-RyanNeural (Paul Bettany British MORTEX style).
+  String get mortexNeuralVoice =>
+      _prefs?.getString('mortex_neural_voice') ?? 'en-GB-RyanNeural';
+  Future<void> setMortexNeuralVoice(String value) async {
+    await _prefs?.setString('mortex_neural_voice', value);
     notifyListeners();
   }
 
   /// Whether to prioritize ultra-realistic neural human voices over offline TTS.
   bool get useNeuralVoice =>
-      _prefs?.getBool('jarvis_use_neural_voice') ?? true;
+      _prefs?.getBool('mortex_use_neural_voice') ?? true;
   Future<void> setUseNeuralVoice(bool value) async {
-    await _prefs?.setBool('jarvis_use_neural_voice', value);
+    await _prefs?.setBool('mortex_use_neural_voice', value);
     notifyListeners();
   }
 
   /// Self-evolving skills & workflows like Hermes Agent.
-  bool get jarvisWorkflowsEnabled =>
-      _prefs?.getBool('jarvis_workflows_enabled') ?? true;
-  Future<void> setJarvisWorkflowsEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_workflows_enabled', value);
+  bool get mortexWorkflowsEnabled =>
+      _prefs?.getBool('mortex_workflows_enabled') ?? true;
+  Future<void> setMortexWorkflowsEnabled(bool value) async {
+    await _prefs?.setBool('mortex_workflows_enabled', value);
     notifyListeners();
   }
 
@@ -322,7 +322,7 @@ class SettingsService extends ChangeNotifier {
   }
 
   // ------------------------------------------------------------------
-  // Advanced Features: Smart Home, Commute, Jarvis Eye, Macro Recorder
+  // Advanced Features: Smart Home, Commute, Mortex Eye, Macro Recorder
   // ------------------------------------------------------------------
 
   /// Smart Home / Home Assistant URL (e.g. http://192.168.1.100:8123)
@@ -389,11 +389,11 @@ class SettingsService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Jarvis Eye Multimodal Camera Perception
-  bool get jarvisEyeEnabled =>
-      _prefs?.getBool('jarvis_eye_enabled') ?? true;
-  Future<void> setJarvisEyeEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_eye_enabled', value);
+  /// Mortex Eye Multimodal Camera Perception
+  bool get mortexEyeEnabled =>
+      _prefs?.getBool('mortex_eye_enabled') ?? true;
+  Future<void> setMortexEyeEnabled(bool value) async {
+    await _prefs?.setBool('mortex_eye_enabled', value);
     notifyListeners();
   }
 
@@ -409,15 +409,15 @@ class SettingsService extends ChangeNotifier {
   // Autonomous Proactive Vocalization & Scheduled Nudges
   // ------------------------------------------------------------------
 
-  /// Master switch: whether JARVIS can speak up proactively on its own
-  bool get jarvisAutoSpeakEnabled =>
-      _prefs?.getBool('jarvis_auto_speak_enabled') ?? true;
-  Future<void> setJarvisAutoSpeakEnabled(bool value) async {
-    await _prefs?.setBool('jarvis_auto_speak_enabled', value);
+  /// Master switch: whether MORTEX can speak up proactively on its own
+  bool get mortexAutoSpeakEnabled =>
+      _prefs?.getBool('mortex_auto_speak_enabled') ?? true;
+  Future<void> setMortexAutoSpeakEnabled(bool value) async {
+    await _prefs?.setBool('mortex_auto_speak_enabled', value);
     notifyListeners();
   }
 
-  /// Whether JARVIS automatically opens a hands-free confirmation window
+  /// Whether MORTEX automatically opens a hands-free confirmation window
   /// ("Yes" or "No") after asking a proactive question
   bool get proactiveVoiceConfirmationEnabled =>
       _prefs?.getBool('proactive_voice_confirmation_enabled') ?? true;

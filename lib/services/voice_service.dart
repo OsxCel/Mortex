@@ -96,7 +96,7 @@ class VoiceService {
   }
 
   Future<void> initTts({String? voiceProfile}) async {
-    final profile = voiceProfile ?? SettingsService.instance.jarvisVoice;
+    final profile = voiceProfile ?? SettingsService.instance.mortexVoice;
     try {
       switch (profile) {
         case 'friday':
@@ -244,14 +244,12 @@ class VoiceService {
     } catch (_) {}
   }
 
-  /// Sanitizes text so speech synthesizers pronounce acronyms like Jarvis naturally
-  /// instead of spelling out letters like "J dot A dot R dot V dot I dot S".
+  /// Sanitizes text so speech synthesizers pronounce acronyms like Mortex naturally
+  /// instead of spelling out the letters in its name.
   String sanitizeForSpeech(String text) {
     return text
-        .replaceAll(RegExp(r'J\.A\.R\.V\.I\.S\.?', caseSensitive: false), 'Jarvis')
-        .replaceAll(RegExp(r'\bJ\.A\.R\.V\.I\.S\b', caseSensitive: false), 'Jarvis')
-        .replaceAll(RegExp(r'J\s*\.\s*A\s*\.\s*R\s*\.\s*V\s*\.\s*I\s*\.\s*S\.?', caseSensitive: false), 'Jarvis')
-        .replaceAll(RegExp(r'\bJARVIS\b'), 'Jarvis')
+        .replaceAll(RegExp(r'M\s*\.\s*O\s*\.\s*R\s*\.\s*T\s*\.\s*E\s*\.\s*X\.?', caseSensitive: false), 'Mortex')
+        .replaceAll(RegExp(r'\bMORTEX\b'), 'Mortex')
         .replaceAll('*', '')
         .replaceAll('#', '')
         .replaceAll('`', '')

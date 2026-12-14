@@ -17,7 +17,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.io.ByteArrayOutputStream
 
 /**
- * PrivateAgent Accessibility Service.
+ * Mortex Accessibility Service.
  *
  * Dumps the visible screen hierarchy for the LLM and emulates user
  * interactions (tap, swipe, scroll, type, global keys, screenshots).
@@ -70,7 +70,7 @@ class AgentAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (!isRecordingMacro || event == null) return
         val pkg = event.packageName?.toString() ?: ""
-        if (pkg == packageName) return // Ignore self-interactions inside PrivateAgent
+        if (pkg == packageName) return // Ignore self-interactions inside Mortex
 
         when (event.eventType) {
             AccessibilityEvent.TYPE_VIEW_CLICKED -> {
@@ -155,14 +155,14 @@ class AgentAccessibilityService : AccessibilityService() {
      * affordance) into a list of maps.
      *
      * Window selection strategy, in order:
-     * 1. [rootInActiveWindow], unless it belongs to PrivateAgent itself while
+     * 1. [rootInActiveWindow], unless it belongs to Mortex itself while
      *    another app is visibly in front (our own task never feeds the LLM —
      *    otherwise the agent reads its own transcript and gets confused).
      * 2. Otherwise the active/focused window from [windows].
-     * 3. Otherwise the first non-PrivateAgent application window.
+     * 3. Otherwise the first non-Mortex application window.
      *
      * Our own package is only dumped as a last resort (e.g. the user runs a
-     * task that stays inside PrivateAgent).
+     * task that stays inside Mortex).
      */
     fun dumpScreen(): List<Map<String, Any>> {
         val self = packageName
